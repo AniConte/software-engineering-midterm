@@ -1,4 +1,3 @@
-// src/main/java/com/narxoz/task1/task1/services/EntSubjectService.java
 package com.narxoz.task1.task1.services;
 
 import java.util.List;
@@ -6,8 +5,8 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.narxoz.task1.task1.DTOs.EntSubjectDTO;
+import com.narxoz.task1.task1.entities.EntSubject;
 import com.narxoz.task1.task1.mappers.EntSubjectMapper;
-import com.narxoz.task1.task1.repositories.EntSubject;
 import com.narxoz.task1.task1.repositories.EntSubjectRepo;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -36,7 +35,9 @@ public class EntSubjectService {
 
     public EntSubjectDTO update(Long id, EntSubjectDTO dto) {
         EntSubject e = repo.findById(id).orElseThrow(EntityNotFoundException::new);
-        e.setName(dto.getName());
+        if (dto.getName() != null) {
+            e.setName(dto.getName());
+        }
         e = repo.save(e);
         return mapper.toDTO(e);
     }

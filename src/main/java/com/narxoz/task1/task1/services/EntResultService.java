@@ -1,4 +1,3 @@
-// src/main/java/com/narxoz/task1/task1/services/EntResultService.java
 package com.narxoz.task1.task1.services;
 
 import java.util.List;
@@ -6,12 +5,12 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.narxoz.task1.task1.DTOs.EntResultDTO;
+import com.narxoz.task1.task1.entities.EntResult;
+import com.narxoz.task1.task1.entities.EntSubject;
+import com.narxoz.task1.task1.entities.User;
 import com.narxoz.task1.task1.mappers.EntResultMapper;
-import com.narxoz.task1.task1.repositories.EntResult;
 import com.narxoz.task1.task1.repositories.EntResultRepo;
-import com.narxoz.task1.task1.repositories.EntSubject;
 import com.narxoz.task1.task1.repositories.EntSubjectRepo;
-import com.narxoz.task1.task1.repositories.User;
 import com.narxoz.task1.task1.repositories.UserRepo;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -54,8 +53,12 @@ public class EntResultService {
             EntSubject s = subjectRepo.findById(dto.getSubjectId()).orElseThrow(EntityNotFoundException::new);
             e.setSubject(s);
         }
-        e.setExamDate(dto.getExamDate());
-        e.setScore(dto.getScore());
+        if (dto.getExamDate() != null) {
+            e.setExamDate(dto.getExamDate());
+        }
+        if (dto.getScore() != null) {
+            e.setScore(dto.getScore());
+        }
         e = repo.save(e);
         return mapper.toDTO(e);
     }

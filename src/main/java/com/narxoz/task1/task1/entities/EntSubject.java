@@ -1,5 +1,4 @@
-// src/main/java/com/narxoz/task1/task1/repositories/EntSubject.java
-package com.narxoz.task1.task1.repositories;
+package com.narxoz.task1.task1.entities;
 
 import java.util.HashSet;
 import java.util.Set;

@@ -1,4 +1,3 @@
-// src/main/java/com/narxoz/task1/task1/services/UserService.java
 package com.narxoz.task1.task1.services;
 
 import java.util.List;
@@ -6,8 +5,8 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.narxoz.task1.task1.DTOs.UserDTO;
+import com.narxoz.task1.task1.entities.User;
 import com.narxoz.task1.task1.mappers.UserMapper;
-import com.narxoz.task1.task1.repositories.User;
 import com.narxoz.task1.task1.repositories.UserRepo;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -36,8 +35,12 @@ public class UserService {
 
     public UserDTO update(Long id, UserDTO dto) {
         User e = userRepo.findById(id).orElseThrow(EntityNotFoundException::new);
-        e.setName(dto.getFullname());
-        e.setEmail(dto.getEmail());
+        if (dto.getFullname() != null) {
+            e.setName(dto.getFullname());
+        }
+        if (dto.getEmail() != null) {
+            e.setEmail(dto.getEmail());
+        }
         e = userRepo.save(e);
         return userMapper.toUserDTO(e);
     }

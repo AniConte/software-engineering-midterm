@@ -1,5 +1,4 @@
-// src/main/java/com/narxoz/task1/task1/repositories/EntResult.java
-package com.narxoz.task1.task1.repositories;
+package com.narxoz.task1.task1.entities;
 
 import java.time.LocalDate;
 
